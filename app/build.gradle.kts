@@ -11,11 +11,11 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.mycolourfulgesture"
+        applicationId = "io.github.cq61tech.mycolourfulgesture"
         minSdk = 31
         targetSdk = 36
-        versionCode = 101 + (buildNumber ?: 0)
-        versionName = "0.9.1" + (if (buildNumber != null) "-b$buildNumber" else "")
+        versionCode = 102 + (buildNumber ?: 0)
+        versionName = "0.9.3" + (if (buildNumber != null) "-b$buildNumber" else "")
 
         ndk {
             abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")

@@ -173,7 +173,7 @@ class PillHook : XposedModule() {
     private companion object {
         const val TAG = "MyColourfulGesture"
         const val SYSTEMUI = "com.android.systemui"
-        const val OWN_PACKAGE = "com.mycolourfulgesture"
+        const val OWN_PACKAGE = "io.github.cq61tech.mycolourfulgesture"
         val HANDLE_CLASSES = listOf(
             "com.android.systemui.navigationbar.gestural.NavigationHandle",
             "com.android.systemui.navigationbar.views.buttons.NavigationHandle",

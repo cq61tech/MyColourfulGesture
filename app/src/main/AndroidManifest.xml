@@ -59,7 +59,7 @@
 
         <provider
             android:name=".core.ConfigProvider"
-            android:authorities="com.mycolourfulgesture.config"
+            android:authorities="${applicationId}.config"
             android:exported="true" />
 
         <service

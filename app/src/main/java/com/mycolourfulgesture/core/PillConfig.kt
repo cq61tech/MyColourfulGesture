@@ -7,7 +7,7 @@ import android.os.Bundle
 import org.json.JSONObject
 
 object ConfigContract {
-    const val AUTHORITY = "com.mycolourfulgesture.config"
+    const val AUTHORITY = "io.github.cq61tech.mycolourfulgesture.config"
     val URI: Uri = Uri.parse("content://$AUTHORITY/pill")
     const val METHOD_GET = "get"
     const val METHOD_HEARTBEAT = "heartbeat"
