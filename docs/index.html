@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyColourfulGesture - LSPosed Module for Android Gesture Pill</title>
+  <meta name="description" content="MyColourfulGesture is an open-source LSPosed module that restyles the navigation gesture pill on Pixel, AOSP-based ROMs (Android 12-17), and Samsung One UI 7-8.5 with Monet, rainbow gradients, shapes, glow, and contextual styles." />
+  <meta name="keywords" content="MyColourfulGesture, MyColourfulGesture APK, Android gesture pill LSPosed, custom gesture bar Xposed, One UI 8 gesture pill module, AOSP gesture bar color" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="canonical" href="https://cq61tech.github.io/MyColourfulGesture/" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MyColourfulGesture - LSPosed Module for Android Gesture Pill" />
+  <meta property="og:description" content="Restyle the Android gesture pill on Pixel, AOSP ROMs (Android 12-17), and One UI 7-8.5 with custom colors, gradients, shapes, glow, and contextual styles." />
+  <meta property="og:url" content="https://cq61tech.github.io/MyColourfulGesture/" />
+  <meta property="og:image" content="https://cq61tech.github.io/MyColourfulGesture/assets/img/logo.png" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="MyColourfulGesture - LSPosed Module for Android Gesture Pill" />
+  <meta name="twitter:description" content="Open-source LSPosed module to customize the Android gesture pill with colors, rainbow gradients, shapes, glow, and contextual styles." />
+  <meta name="twitter:image" content="https://cq61tech.github.io/MyColourfulGesture/assets/img/logo.png" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MyColourfulGesture",
+    "operatingSystem": "Android 12.0+",
+    "applicationCategory": "UtilitiesApplication",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://cq61tech.github.io/MyColourfulGesture/",
+    "downloadUrl": "https://github.com/cq61tech/MyColourfulGesture/releases/latest",
+    "image": "https://cq61tech.github.io/MyColourfulGesture/assets/img/logo.png",
+    "author": {
+      "@type": "Person",
+      "name": "cq61tech",
+      "url": "https://github.com/cq61tech"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <img src="assets/img/logo.png" alt="MyColourfulGesture icon" width="28" height="28" />
+        <span>MyColourfulGesture</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#compatibility">Compatibility</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="glass-btn springable" href="https://github.com/cq61tech/MyColourfulGesture" target="_blank" rel="noopener">GitHub</a>
+        <button type="button" id="openLinksBtn" class="glass-btn springable">Links</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-icon-wrap reveal" style="--delay: 40ms">
+        <img src="assets/img/logo.png" alt="MyColourfulGesture App Icon" width="96" height="96" />
+      </div>
+
+      <h1 class="reveal" style="--delay: 140ms">MyColourfulGesture</h1>
+
+      <p class="hero-sub reveal" style="--delay: 240ms">
+        An open-source LSPosed module that restyles the gesture pill on Pixel, AOSP ROMs (Android 12-17), and Samsung One UI 7-8.5.
+      </p>
+
+      <div class="download-box reveal" style="--delay: 340ms">
+        <div class="download-grid">
+          <a id="dlRelease" class="dl-btn primary springable" href="https://github.com/cq61tech/MyColourfulGesture/releases/latest" target="_blank" rel="noopener">
+            <span class="dl-title">Download Universal APK</span>
+            <span id="dlReleaseMeta" class="dl-meta">Official signed release</span>
+          </a>
+
+          <a id="dlDebug" class="dl-btn secondary springable" href="https://github.com/cq61tech/MyColourfulGesture/releases" target="_blank" rel="noopener">
+            <span class="dl-title">Download Debug APK</span>
+            <span id="dlDebugMeta" class="dl-meta">Non-shrunk build for troubleshooting</span>
+          </a>
+        </div>
+
+        <div class="release-bar">
+          <div class="release-info">
+            <span id="releaseVersion" class="ver-tag">Loading...</span>
+            <span id="releaseDate">Fetching latest release</span>
+          </div>
+          <div class="release-actions">
+            <button type="button" id="openChangelogBtn" class="text-link">Changelog</button>
+            <a class="text-link" href="https://modules.lsposed.org/module/io.github.cq61tech.mycolourfulgesture" target="_blank" rel="noopener">LSPosed Repo</a>
+            <a class="text-link" href="https://github.com/cq61tech/MyColourfulGesture/releases" target="_blank" rel="noopener">All Releases</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="section-head reveal">
+        <h2>Complete gesture pill control</h2>
+        <p>Lightweight companion app with real-time styling across System UI and launcher taskbars.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card glass reveal springable" style="--delay: 60ms">
+          <span class="card-kicker">Color &amp; Gradients</span>
+          <h3>HSV, HEX, Monet &amp; Rainbow</h3>
+          <p>Choose stock, custom solid colors, or dynamic Monet palettes with a full HSV and HEX editor, plus smooth multi-color and animated rainbow gradients.</p>
+        </article>
+
+        <article class="card glass reveal springable" style="--delay: 120ms">
+          <span class="card-kicker">Geometry &amp; FX</span>
+          <h3>Shapes, Outline &amp; Glow</h3>
+          <p>Switch between bar, dot, dots, and dashes. Fine-tune width, thickness, corner radius, bottom offset, crisp outlines, ambient glow, and motion animations.</p>
+        </article>
+
+        <article class="card reveal springable" style="--delay: 160ms">
+          <span class="card-kicker">Context Aware</span>
+          <h3>Contextual Styles</h3>
+          <p>Automatically adapt your gesture pill based on device state with separate rules for charging, low battery, and landscape orientation.</p>
+        </article>
+
+        <article class="card reveal springable" style="--delay: 200ms">
+          <span class="card-kicker">Workflow</span>
+          <h3>Presets, Tile &amp; Backup</h3>
+          <p>Save and share your custom styles, toggle the module from a Quick Settings tile, and export or restore your full setup in one tap.</p>
+        </article>
+      </div>
+
+      <div class="pill-playground reveal" style="--delay: 100ms">
+        <div class="pill-stage-head">
+          <h3>Interactive Pill Preview</h3>
+          <span>Tap a shape or style below</span>
+        </div>
+        <div class="pill-stage">
+          <div id="demoPill" class="gesture-pill" data-shape="bar" data-style="rainbow">
+            <span class="seg"></span>
+            <span class="seg"></span>
+            <span class="seg"></span>
+          </div>
+        </div>
+        <div class="pill-controls">
+          <div class="chip-group" role="group" aria-label="Pill shape">
+            <button type="button" class="chip springable active" data-set-shape="bar">Bar</button>
+            <button type="button" class="chip springable" data-set-shape="dot">Dot</button>
+            <button type="button" class="chip springable" data-set-shape="dots">Dots</button>
+            <button type="button" class="chip springable" data-set-shape="dashes">Dashes</button>
+          </div>
+          <div class="chip-group" role="group" aria-label="Pill style">
+            <button type="button" class="chip springable active" data-set-style="rainbow">Rainbow</button>
+            <button type="button" class="chip springable" data-set-style="monet">Monet</button>
+            <button type="button" class="chip springable" data-set-style="glow">Glow</button>
+            <button type="button" class="chip springable" data-set-style="charging">Charging</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="shots-grid reveal" style="--delay: 140ms">
+        <div class="shot-card springable" data-zoom-src="assets/img/1.png" data-zoom-alt="MyColourfulGesture preview 1">
+          <img src="assets/img/1.png" alt="MyColourfulGesture screenshot 1" loading="lazy" />
+        </div>
+        <div class="shot-card springable" data-zoom-src="assets/img/2.png" data-zoom-alt="MyColourfulGesture preview 2">
+          <img src="assets/img/2.png" alt="MyColourfulGesture screenshot 2" loading="lazy" />
+        </div>
+        <div class="shot-card springable" data-zoom-src="assets/img/3.png" data-zoom-alt="MyColourfulGesture preview 3">
+          <img src="assets/img/3.png" alt="MyColourfulGesture screenshot 3" loading="lazy" />
+        </div>
+        <div class="shot-card springable" data-zoom-src="assets/img/4.png" data-zoom-alt="MyColourfulGesture preview 4">
+          <img src="assets/img/4.png" alt="MyColourfulGesture screenshot 4" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 14px;">
+        <article class="card reveal" style="--delay: 60ms">
+          <h3>One UI 7-8.5 Ready</h3>
+          <p>Hides Samsung's stock gesture hint automatically while keeping System UI in scope on Android 15 and 16.</p>
+        </article>
+        <article class="card reveal" style="--delay: 110ms">
+          <h3>Built-in Diagnostics</h3>
+          <p>Open Settings, tap Diagnostics, and copy a clean environment report straight into a GitHub issue.</p>
+        </article>
+        <article class="card reveal" style="--delay: 160ms">
+          <h3>6 Languages</h3>
+          <p>Includes English, Turkish, Russian, Spanish, German, and French out of the box.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="compatibility" class="section">
+      <div class="section-head reveal">
+        <h2>Compatibility</h2>
+        <p>Requirements and tested environments for the universal release.</p>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table class="compat-table">
+          <tbody>
+            <tr>
+              <th>Android &amp; ROMs</th>
+              <td><strong>Android 12 to 17</strong> on Pixel and AOSP-based ROMs, plus <strong>Samsung One UI 7 to 8.5</strong> (Android 15-16). Tested directly on <strong>Evolution X 11.10</strong> and <strong>One UI 8.0</strong>.</td>
+            </tr>
+            <tr>
+              <th>Architectures</th>
+              <td>32-bit ARM, 64-bit ARM, and x86 in a single <strong>universal APK</strong>.</td>
+            </tr>
+            <tr>
+              <th>Framework</th>
+              <td>Root (<strong>Magisk</strong> or <strong>KernelSU</strong>) with Zygisk and <strong>LSPosed 2.0.1 or newer</strong> (modern libxposed API).</td>
+            </tr>
+            <tr>
+              <th>Build Signing</th>
+              <td>Official releases are signed with a private release key (certificate SHA-256 is printed in every build log). A separate <code>-debug</code> APK is shipped for troubleshooting.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="install" class="section">
+      <div class="section-head reveal">
+        <h2>Setup</h2>
+        <p>Four steps to activate the module and hook both System UI and your launcher.</p>
+      </div>
+
+      <ol class="steps reveal">
+        <li>
+          <div>
+            <strong>Confirm Root &amp; LSPosed 2.0.1+</strong>
+            <span>Make sure Zygisk and LSPosed 2.0.1 or newer (modern libxposed API) are active on your device.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Install the Universal APK</strong>
+            <span>Download and install the official release APK from the top of this page (or the <code>-debug</code> APK if you are testing an issue).</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Enable Module &amp; Set Scope</strong>
+            <span>In LSPosed Manager, enable MyColourfulGesture and select <strong>System UI</strong>, <strong>this app</strong>, and <strong>your launcher</strong> (the app displays your launcher's package name on its home screen).</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Restart System UI &amp; Launcher</strong>
+            <span>Open MyColourfulGesture and restart System UI and your launcher directly from the home page to apply your pill style.</span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="section-head reveal">
+        <h2>FAQ</h2>
+        <p>Quick answers about scope, Samsung One UI, signing, and bug reports.</p>
+      </div>
+
+      <div class="faq-list reveal">
+        <details class="faq-item">
+          <summary>Why does my launcher need to be in LSPosed scope?</summary>
+          <div class="faq-body">On newer Android versions, the navigation pill is rendered by the launcher's taskbar process. Including both System UI and your launcher in scope ensures your custom pill stays consistent everywhere.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How does it behave on Samsung One UI 7-8.5?</summary>
+          <div class="faq-body">On One UI 7 to 8.5, Samsung handles the stock gesture hint inside System UI. Keeping System UI enabled in scope automatically hides the default hint bar while MyColourfulGesture is active.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What is the difference between the Universal APK and the Debug APK?</summary>
+          <div class="faq-body">The Universal APK is the standard shrunk release signed with the official key. The <code>-debug</code> APK is not shrunk and is meant for troubleshooting if the main build misbehaves on your ROM.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why won't my custom build or fork install over the official release?</summary>
+          <div class="faq-body">Official builds use a private release signing key. Any build signed with a different key cannot update over an official install unless you uninstall first.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I report a bug?</summary>
+          <div class="faq-body">Inside the app, open <strong>Settings &rarr; Diagnostics</strong>, tap <strong>Copy report</strong>, and paste it into a new GitHub Issue.</div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 cq61tech &middot; MyColourfulGesture</span>
+    <span>MIT License &middot; Open Source</span>
+  </footer>
+
+  <!-- Links Modal -->
+  <div id="linksModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-labelledby="linksTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="linksTitle">Links</h3>
+        <button type="button" class="close-btn springable" data-close-modal aria-label="Close">&times;</button>
+      </div>
+      <div class="account-list">
+        <a class="account-row springable" href="https://modules.lsposed.org/module/io.github.cq61tech.mycolourfulgesture" target="_blank" rel="noopener">
+          <strong>LSPosed Repo</strong>
+          <span>Official Module Page</span>
+        </a>
+        <a class="account-row springable" href="https://cq61zone.ct.ws" target="_blank" rel="noopener">
+          <strong>cqZONE</strong>
+          <span>Hub</span>
+        </a>
+        <a class="account-row springable" href="https://www.tiktok.com/@cq61tech" target="_blank" rel="noopener">
+          <strong>TikTok</strong>
+          <span>@cq61tech</span>
+        </a>
+        <a class="account-row springable" href="https://t.me/cqgsi" target="_blank" rel="noopener">
+          <strong>cqGSI</strong>
+          <span>Telegram</span>
+        </a>
+        <a class="account-row springable" href="https://chat.whatsapp.com/IU9cQ3ivvQpKicZarAOMXv" target="_blank" rel="noopener">
+          <strong>cq community</strong>
+          <span>WhatsApp</span>
+        </a>
+        <a class="account-row springable" href="https://m.youtube.com/@cq61tech" target="_blank" rel="noopener">
+          <strong>YouTube</strong>
+          <span>@cq61tech</span>
+        </a>
+        <a class="account-row springable" href="https://www.reddit.com/user/cq61tech/?share_id=Q3TTHIVBEbY3tc_PiBrP_/" target="_blank" rel="noopener">
+          <strong>Reddit</strong>
+          <span>u/cq61tech</span>
+        </a>
+        <a class="account-row springable" href="https://github.com/cq61tech/MyColourfulGesture" target="_blank" rel="noopener">
+          <strong>GitHub</strong>
+          <span>Source &amp; Issues</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Changelog Modal -->
+  <div id="changelogModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-labelledby="changelogTitle">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <h3 id="changelogTitle">Changelog</h3>
+        <button type="button" class="close-btn springable" data-close-modal aria-label="Close">&times;</button>
+      </div>
+      <div id="changelogBody" class="changelog-body">
+        <p>Loading release notes...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightboxModal" class="modal-backdrop" aria-hidden="true" role="dialog">
+    <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
