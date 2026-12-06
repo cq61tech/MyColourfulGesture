@@ -14,8 +14,8 @@ android {
         applicationId = "io.github.cq61tech.mycolourfulgesture"
         minSdk = 31
         targetSdk = 36
-        versionCode = 102 + (buildNumber ?: 0)
-        versionName = "0.9.3" + (if (buildNumber != null) "-b$buildNumber" else "")
+        versionCode = 103 + (buildNumber ?: 0)
+        versionName = "0.9.4" + (if (buildNumber != null) "-b$buildNumber" else "")
 
         ndk {
             abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
